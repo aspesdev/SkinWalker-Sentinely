@@ -47,6 +47,15 @@ local function setupLighting()
 	Lighting.EnvironmentSpecularScale = 0.3
 	Lighting.GlobalShadows = true
 
+	-- Remove os efeitos PADRÃO do Baseplate (Atmosphere, Sky, Bloom, DepthOfField, SunRays...).
+	-- Eles são de dia e brigariam com os efeitos noturnos criados abaixo.
+	local OURS = { NightAtmosphere = true, NightGrade = true, LampBloom = true, NightSky = true }
+	for _, child in Lighting:GetChildren() do
+		if not OURS[child.Name] and (child:IsA("PostEffect") or child:IsA("Atmosphere") or child:IsA("Sky") or child:IsA("Clouds")) then
+			child:Destroy()
+		end
+	end
+
 	local function ensure(className: string, name: string)
 		local inst = Lighting:FindFirstChild(name)
 		if not inst then
