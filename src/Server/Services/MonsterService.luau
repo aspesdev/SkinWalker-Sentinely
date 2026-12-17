@@ -6,8 +6,7 @@
 	  ESTADOS:
 	   - Dormant: espera alguns segundos no início da partida.
 	   - Stalking: disfarçado de um jogador (aparência, nome, lanterna, jeito de andar),
-	     segue o grupo de longe, conversa (voz artificial + eco da voz real + roubo de voz
-	     + chat), copia manias (pulos, giros, paradas, correria) e barulhos de fundo
+	     segue o grupo de longe, conversa (voz artificial + eco da voz real + roubo de voz), copia manias (pulos, giros, paradas, correria) e barulhos de fundo
 	     (teclado, ventilador...). Tenta juntar todo mundo ("vem aqui no bloco B").
 	   - Transforming: quando TODOS se juntam, ou quando o jogador VERDADEIRO que ele imita
 	     aparece, ele se transforma: tremidas, ossos quebrando, cresce, pele fica pálida,
@@ -545,7 +544,7 @@ end
 
 -- ===================== fala =====================
 
-local function speak(kind: string, listener: Player?, ctx: { [string]: any }?, viaChat: boolean?)
+local function speak(kind: string, listener: Player?, ctx: { [string]: any }?)
 	if not monster.Disguise or not monster.Model or not MimicBrain then
 		return
 	end
@@ -566,14 +565,7 @@ local function speak(kind: string, listener: Player?, ctx: { [string]: any }?, v
 		for _, p in Players:GetPlayers() do
 			local r = rootOf(p)
 			if r and (r.Position - pos).Magnitude <= Config.Voice.MonsterTTSMaxDistance then
-				if viaChat then
-					Remotes.Event("MimicChat"):FireClient(p, {
-						Speaker = monster.DisguiseName,
-						UserId = monster.Disguise,
-						Text = clean,
-						Head = head,
-					})
-				elseif Config.Voice.MonsterTTS then
+				if Config.Voice.MonsterTTS then
 					Remotes.Event("MonsterSpeak"):FireClient(p, {
 						Text = clean,
 						Head = head,
@@ -584,30 +576,29 @@ local function speak(kind: string, listener: Player?, ctx: { [string]: any }?, v
 				end
 			end
 		end
-		if not viaChat and VoiceService and Config.Voice.VoiceCaptions then
+		if VoiceService and Config.Voice.VoiceCaptions then
 			VoiceService.BroadcastVoiceCaption(monster.DisguiseName, clean, pos)
 		end
 	end)
 end
 
-function MonsterService.Say(text: string, viaChat: boolean?)
-	-- usado pelo painel do dono: o monstro fala exatamente este texto
-	if not monster.Disguise or not monster.Model then
+function MonsterService.Say(text: string)
+	-- usado pelo painel do dono: o monstro FALA (voz) exatamente este texto
+	if not monster.Disguise or not monster.Model or not monster.Root then
 		return false
 	end
 	local head = monster.Model:FindFirstChild("Head")
 	for _, p in Players:GetPlayers() do
-		if viaChat then
-			Remotes.Event("MimicChat"):FireClient(p, { Speaker = monster.DisguiseName, UserId = monster.Disguise, Text = text, Head = head })
-		else
-			Remotes.Event("MonsterSpeak"):FireClient(p, {
-				Text = text,
-				Head = head,
-				VoiceId = monster.Model:GetAttribute("VoiceId") or 1001,
-				Pitch = monster.Model:GetAttribute("VoicePitch") or 0,
-				Speed = monster.Model:GetAttribute("VoiceSpeed") or 1,
-			})
-		end
+		Remotes.Event("MonsterSpeak"):FireClient(p, {
+			Text = text,
+			Head = head,
+			VoiceId = monster.Model:GetAttribute("VoiceId") or 1001,
+			Pitch = monster.Model:GetAttribute("VoicePitch") or 0,
+			Speed = monster.Model:GetAttribute("VoiceSpeed") or 1,
+		})
+	end
+	if VoiceService and Config.Voice.VoiceCaptions then
+		VoiceService.BroadcastVoiceCaption(monster.DisguiseName, text, monster.Root.Position)
 	end
 	return true
 end

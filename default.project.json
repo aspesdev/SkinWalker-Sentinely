@@ -2,26 +2,22 @@
   "name": "WalkerSentinely",
   "tree": {
     "$className": "DataModel",
-
     "ReplicatedFirst": {
       "$className": "ReplicatedFirst",
       "$path": "src/ReplicatedFirst"
     },
-
     "ReplicatedStorage": {
       "$className": "ReplicatedStorage",
       "Shared": {
         "$path": "src/Shared"
       }
     },
-
     "ServerScriptService": {
       "$className": "ServerScriptService",
       "Server": {
         "$path": "src/Server"
       }
     },
-
     "ServerStorage": {
       "$className": "ServerStorage",
       "$ignoreUnknownInstances": true,
@@ -30,7 +26,6 @@
         "$ignoreUnknownInstances": true
       }
     },
-
     "StarterPlayer": {
       "$className": "StarterPlayer",
       "$properties": {
@@ -49,7 +44,6 @@
         }
       }
     },
-
     "Players": {
       "$className": "Players",
       "$properties": {
@@ -57,7 +51,6 @@
         "RespawnTime": 3
       }
     },
-
     "Workspace": {
       "$className": "Workspace",
       "$properties": {
@@ -65,7 +58,6 @@
         "Gravity": 196.2
       }
     },
-
     "Lighting": {
       "$className": "Lighting",
       "$properties": {
@@ -74,24 +66,38 @@
         "GlobalShadows": true,
         "FogEnd": 260,
         "FogStart": 20,
-        "FogColor": [0.05, 0.055, 0.08],
-        "Ambient": [0.06, 0.06, 0.09],
-        "OutdoorAmbient": [0.11, 0.11, 0.15],
+        "FogColor": [
+          0.05,
+          0.055,
+          0.08
+        ],
+        "Ambient": [
+          0.06,
+          0.06,
+          0.09
+        ],
+        "OutdoorAmbient": [
+          0.11,
+          0.11,
+          0.15
+        ],
         "EnvironmentDiffuseScale": 0.2,
         "EnvironmentSpecularScale": 0.3
       }
     },
-
     "SoundService": {
       "$className": "SoundService",
       "$properties": {
         "RespectFilteringEnabled": true
       }
     },
-
     "TextChatService": {
       "$className": "TextChatService",
-      "$ignoreUnknownInstances": true
+      "$ignoreUnknownInstances": true,
+      "$properties": {
+        "CreateDefaultTextChannels": false,
+        "CreateDefaultCommands": false
+      }
     }
   }
 }

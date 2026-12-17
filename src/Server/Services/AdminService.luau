@@ -214,7 +214,7 @@ Commands.MonsterSay = function(admin, a)
 		return false
 	end
 	log(admin, "monstro disse: " .. text)
-	return S.MonsterService.Say(text, a.Chat == true)
+	return S.MonsterService.Say(text)
 end
 Commands.MonsterDisguise = function(admin, a)
 	local uid = tonumber(a.UserId)

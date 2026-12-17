@@ -9,8 +9,6 @@
 	  - SUSTO (jumpscare) ao morrer, com 3 níveis nas Configurações:
 	    Completo (câmera na cara do monstro + grito + tremida), Reduzido (sem tremida
 	    nem flash, volume menor), Desligado (só escurece com "Você foi pego").
-	  - CHAT FALSO: mensagens de texto do monstro aparecem iguais às de um jogador
-	    (balão em cima dele + chat), com o nome de quem ele imita.
 	INSTRUÇÕES PARA O ROBLOX ASSISTANT:
 	  - Imagem do jumpscare: ReplicatedStorage > Shared > Assets > Images.MonsterFace.
 	  - Música: Assets.Sounds.ChaseMusic. Grito: Assets.Sounds.Jumpscare.
@@ -19,7 +17,6 @@
 local Players = game:GetService("Players")
 local Lighting = game:GetService("Lighting")
 local TweenService = game:GetService("TweenService")
-local TextChatService = game:GetService("TextChatService")
 local SoundService = game:GetService("SoundService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -215,53 +212,6 @@ local function onJumpscare(model: Model?)
 	end)
 end
 
--- ===================== chat falso =====================
-
-local function onMimicChat(data: any)
-	if type(data) ~= "table" or type(data.Text) ~= "string" then
-		return
-	end
-	local head = data.Head
-	if typeof(head) == "Instance" and head:IsA("BasePart") then
-		pcall(function()
-			TextChatService:DisplayBubble(head, data.Text)
-		end)
-	end
-	-- mensagem no chat igual à de um jogador
-	pcall(function()
-		local channels = TextChatService:FindFirstChild("TextChannels")
-		local general = channels and channels:FindFirstChild("RBXGeneral") :: TextChannel?
-		if general then
-			general:DisplaySystemMessage(data.Text, "WS_Mimic|" .. tostring(data.Speaker))
-		end
-	end)
-end
-
-local function setupChatStyle()
-	-- deixa as mensagens do monstro com a mesma cara das mensagens de jogador
-	TextChatService.OnIncomingMessage = function(message: TextChatMessage)
-		local props = Instance.new("TextChatMessageProperties")
-		local meta = message.Metadata
-		if type(meta) == "string" and string.sub(meta, 1, 9) == "WS_Mimic|" then
-			local name = string.sub(meta, 10)
-			-- mesma cor que o Roblox usaria para esse nome
-			local p = nil
-			for _, pl in Players:GetPlayers() do
-				if pl.DisplayName == name then
-					p = pl
-				end
-			end
-			local color = "#FFFFFF"
-			if p and p.Team then
-				color = "#" .. p.TeamColor.Color:ToHex()
-			end
-			props.PrefixText = string.format('<font color="%s">%s:</font>', color, name)
-			props.Text = message.Text
-		end
-		return props
-	end
-end
-
 function MonsterFX.Init(settings, camera, screenGui: ScreenGui)
 	Settings = settings
 	Camera = camera
@@ -293,11 +243,9 @@ function MonsterFX.Init(settings, camera, screenGui: ScreenGui)
 
 	Remotes.Event("Transform").OnClientEvent:Connect(onTransform)
 	Remotes.Event("Jumpscare").OnClientEvent:Connect(onJumpscare)
-	Remotes.Event("MimicChat").OnClientEvent:Connect(onMimicChat)
 	workspace:GetAttributeChangedSignal("Chase"):Connect(function()
 		setChase(workspace:GetAttribute("Chase") == true and player:GetAttribute("InMatch") == true)
 	end)
-	pcall(setupChatStyle)
 end
 
 return MonsterFX

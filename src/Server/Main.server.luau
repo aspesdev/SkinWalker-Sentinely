@@ -126,6 +126,21 @@ LobbyService.Init(MatchService)
 
 workspace:SetAttribute("IsMatchServer", MatchService.IsMatchServer())
 
+-- ===================== chat de TEXTO desligado =====================
+-- O jogo é só por voz. Mesmo que alguém crie um canal de texto, nada é entregue.
+local TextChatService = game:GetService("TextChatService")
+local function blockChannel(ch: Instance)
+	if ch:IsA("TextChannel") then
+		ch.ShouldDeliverCallback = function()
+			return false
+		end
+	end
+end
+for _, d in TextChatService:GetDescendants() do
+	blockChannel(d)
+end
+TextChatService.DescendantAdded:Connect(blockChannel)
+
 -- ===================== configurações do jogador =====================
 Remotes.Func("GetSettings").OnServerInvoke = function(player)
 	local data = table.clone(DataService.LoadSettings(player))

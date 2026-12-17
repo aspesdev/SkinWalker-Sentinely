@@ -16,11 +16,12 @@
 	  E gera frases novas no estilo do jogador imitado, chamando os outros
 	  pelos apelidos que ESSE jogador usa.
 
-	LIMITAÇÕES DO ROBLOX (importante):
-	  - O Roblox NÃO permite transformar voz em texto nem clonar voz. Por isso o
-	    aprendizado de fala vem do CHAT DE TEXTO. A voz é tratada pelo "eco ao vivo"
-	    (VoiceService): a voz real do jogador imitado sai atrasada da boca do monstro.
-	  - Tudo que o monstro escreve passa pelo filtro de texto do Roblox (obrigatório).
+	DE ONDE VEM O APRENDIZADO:
+	  - Da VOZ: cada jogador tem a fala transcrita pelo Roblox (AudioSpeechToText) e o
+	    texto chega aqui. O chat de texto do jogo é DESLIGADO.
+	  - O Roblox não permite clonar voz: o monstro fala com voz artificial em português
+	    (com tom/velocidade do disfarce) + eco e roubo da voz real ao vivo (VoiceController).
+	  - Tudo que o monstro diz passa pelo filtro de texto do Roblox (obrigatório).
 	DEPENDE DE: Config, Remotes, MapBuilder.
 
 	INSTRUÇÕES PARA O ROBLOX ASSISTANT:
@@ -743,15 +744,8 @@ function MimicBrain.Summary()
 end
 
 function MimicBrain.Init()
-	local function hook(p: Player)
-		table.insert(connections, p.Chatted:Connect(function(msg)
-			MimicBrain.Learn(p, msg)
-		end))
-	end
-	for _, p in Players:GetPlayers() do
-		hook(p)
-	end
-	Players.PlayerAdded:Connect(hook)
+	-- O chat de TEXTO é desligado no jogo. O aprendizado vem só da VOZ transcrita
+	-- (VoiceService chama MimicBrain.Learn com o texto da fala).
 	Players.PlayerRemoving:Connect(function(p)
 		-- mantém o perfil (o monstro pode imitar quem saiu), mas atualiza nome
 		local prof = profiles[p.UserId]

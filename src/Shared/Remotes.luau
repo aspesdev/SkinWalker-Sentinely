@@ -11,7 +11,7 @@ local EVENTS = {
 	-- Configurações
 	"SaveSettings",
 	-- Partida
-	"MatchState", "Notify", "Jumpscare", "MimicChat", "DropBody", "Flashlight", "Sprint",
+	"MatchState", "Notify", "Jumpscare", "DropBody", "Flashlight", "Sprint",
 	"Caption", "Transform", "MatchEnded", "Spectate",
 	-- Voz
 	"VoiceHeard", "VoiceActive", "MonsterSpeak", "MonsterVoiceState",

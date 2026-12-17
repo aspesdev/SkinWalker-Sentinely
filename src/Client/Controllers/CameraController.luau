@@ -8,7 +8,8 @@
 	  - JOGO: primeira pessoa obrigatória. Tecla (padrão Alt esquerdo) SOLTA/PRENDE o mouse;
 	    o aviso fica sempre na tela. Balanço de cabeça (pode desligar), FOV configurável,
 	    tremida de câmera (desliga com "Reduzir movimento").
-	  - ESPECTADOR: depois de morrer, assiste quem ainda está vivo.
+	  - ESPECTADOR: depois de morrer, vê pelos OLHOS de quem ainda está vivo
+	    (primeira pessoa). TERCEIRA PESSOA É PROIBIDA em todo o jogo.
 	INSTRUÇÕES PARA O ROBLOX ASSISTANT:
 	  - Em StarterPlayer, CameraMode já fica LockFirstPerson pelo projeto. Não mude.
 	  - Para trocar a tecla padrão do mouse, altere Config.Keys.ToggleMouse e
@@ -25,6 +26,7 @@ local player = Players.LocalPlayer
 
 local CameraController = {}
 CameraController.Mode = "None" -- Menu | Play | Spectate
+CameraController.SpectatingPlayer = nil :: Player?
 CameraController.MouseFree = false
 CameraController.Changed = Instance.new("BindableEvent")
 
@@ -70,6 +72,21 @@ local function menuLoop(token: number)
 	end
 end
 
+local hiddenChar: Model? = nil
+local function hideCharacter(char: Model?)
+	if hiddenChar == char then
+		return
+	end
+	if hiddenChar then
+		for _, d in hiddenChar:GetDescendants() do
+			if d:IsA("BasePart") or d:IsA("Decal") then
+				d.LocalTransparencyModifier = 0
+			end
+		end
+	end
+	hiddenChar = char
+end
+
 function CameraController.SetMenu()
 	CameraController.Mode = "Menu"
 	menuToken += 1
@@ -94,6 +111,7 @@ function CameraController.ToggleMouse()
 end
 
 function CameraController.SetPlay()
+	hideCharacter(nil)
 	CameraController.Mode = "Play"
 	menuToken += 1
 	local cam = workspace.CurrentCamera
@@ -140,22 +158,42 @@ function CameraController.SpectateNext(dir: number)
 end
 
 function CameraController.UpdateSpectate()
-	local target = CameraController.SpectateTarget()
-	local cam = workspace.CurrentCamera
-	if target and target.Character then
-		cam.CameraType = Enum.CameraType.Custom
-		cam.CameraSubject = target.Character:FindFirstChildOfClass("Humanoid")
-	end
+	CameraController.SpectatingPlayer = CameraController.SpectateTarget()
 	CameraController.Changed:Fire()
 end
 
 function CameraController.SetSpectate()
 	CameraController.Mode = "Spectate"
-	player.CameraMode = Enum.CameraMode.Classic
-	player.CameraMaxZoomDistance = 14
-	player.CameraMinZoomDistance = 6
+	menuToken += 1
+	-- primeira pessoa SEMPRE: a câmera fica na cabeça de quem está vivo
+	player.CameraMode = Enum.CameraMode.LockFirstPerson
+	player.CameraMinZoomDistance = 0.5
+	player.CameraMaxZoomDistance = 0.5
+	workspace.CurrentCamera.CameraType = Enum.CameraType.Scriptable
 	CameraController.SetMouseFree(true)
 	CameraController.UpdateSpectate()
+end
+
+local function spectateStep()
+	local target = CameraController.SpectatingPlayer
+	local char = target and target.Character
+	local head = char and char:FindFirstChild("Head") :: BasePart?
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if not head or not hum or hum.Health <= 0 then
+		CameraController.UpdateSpectate()
+		return
+	end
+	hideCharacter(char)
+	-- esconde o corpo de quem você está assistindo (visão de dentro da cabeça)
+	for _, d in (char :: Model):GetDescendants() do
+		if (d:IsA("BasePart") or d:IsA("Decal")) and not d:FindFirstAncestorOfClass("Tool") then
+			d.LocalTransparencyModifier = 1
+		end
+	end
+	local cam = workspace.CurrentCamera
+	cam.CameraType = Enum.CameraType.Scriptable
+	cam.CFrame = head.CFrame * CFrame.new(0, 0.25, -0.4)
+	cam.FieldOfView = Settings and Settings.Get("FOV") or 75
 end
 
 -- ===================== efeitos =====================
@@ -195,9 +233,16 @@ local function renderStep(dt: number)
 			end
 			hum.CameraOffset = hum.CameraOffset:Lerp(offset, math.min(dt * 12, 1))
 		end
+	elseif CameraController.Mode == "Spectate" then
+		spectateStep()
 	elseif CameraController.Mode == "Menu" then
 		UserInputService.MouseBehavior = Enum.MouseBehavior.Default
 		UserInputService.MouseIconEnabled = true
+	end
+	-- trava de segurança: o jogador nunca fica em terceira pessoa
+	if CameraController.Mode == "Play" and player.CameraMode ~= Enum.CameraMode.LockFirstPerson then
+		player.CameraMode = Enum.CameraMode.LockFirstPerson
+		player.CameraMaxZoomDistance = 0.5
 	end
 end
 
