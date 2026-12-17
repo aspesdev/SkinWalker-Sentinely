@@ -1,3 +1,15 @@
+--[[
+	==================== WALKER SENTINELY ====================
+	ARQUIVO: Util (ModuleScript)
+	LOCAL NO EXPLORER: ReplicatedStorage > Shared > Util
+	O QUE FAZ: Funções de ajuda: ler/escrever caminho "A.B.C" em tabelas (usado pelo painel Config),
+	  listar todas as opções, copiar tabelas, embaralhar, formatar tempo, cor e linha de visão.
+	DEPENDE DE: nada.
+	INSTRUÇÕES PARA O ROBLOX ASSISTANT:
+	  - Funções puras; pode adicionar novas aqui sem quebrar nada.
+	  - SetPath só altera chaves que já existem e com o mesmo tipo (segurança do painel).
+]]
+
 local Util = {}
 
 -- Lê um valor em uma tabela usando caminho "A.B.C"

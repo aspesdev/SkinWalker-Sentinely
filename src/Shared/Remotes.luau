@@ -1,7 +1,16 @@
 --[[
-	Criação/obtenção centralizada dos RemoteEvents e RemoteFunctions.
-	O servidor cria; o cliente espera.
+	==================== WALKER SENTINELY ====================
+	ARQUIVO: Remotes (ModuleScript)
+	LOCAL NO EXPLORER: ReplicatedStorage > Shared > Remotes
+	O QUE FAZ: Cria (no servidor) e encontra (no jogador) todos os RemoteEvents e RemoteFunctions,
+	  dentro da pasta ReplicatedStorage > Remotes. Use Remotes.Event("Nome") e Remotes.Func("Nome").
+	DEPENDE DE: nada.
+	INSTRUÇÕES PARA O ROBLOX ASSISTANT:
+	  - Para um remote novo, adicione o nome na lista EVENTS ou FUNCTIONS abaixo.
+	  - Sempre valide no servidor tudo que chega do jogador.
+	  - Não recrie remotes de chat de texto (o jogo é só por voz).
 ]]
+
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 

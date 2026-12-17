@@ -1,7 +1,16 @@
 --[[
-	Configurações do jogador (acessibilidade, áudio, vídeo, controles).
-	Kind: "slider" | "toggle" | "choice" | "key"
-	A interface de Configurações é gerada automaticamente a partir daqui.
+	==================== WALKER SENTINELY ====================
+	ARQUIVO: SettingsSchema (ModuleScript)
+	LOCAL NO EXPLORER: ReplicatedStorage > Shared > SettingsSchema
+	O QUE FAZ: Lista de TODAS as configurações do jogador (Acessibilidade, Vídeo, Áudio, Controles).
+	  A tela de Configurações é gerada sozinha a partir daqui, e o servidor usa Sanitize
+	  para validar o que o jogador salva.
+	DEPENDE DE: nada (só dados).
+	INSTRUÇÕES PARA O ROBLOX ASSISTANT:
+	  - Para nova opção: adicione { Id, Label, Hint, Kind, Default, ... } na categoria certa e
+	    aplique o efeito em Client > Controllers > SettingsController (função Apply).
+	  - Kind: "slider" | "toggle" | "choice" | "key".
+	  - A força do rádio na voz NÃO é opção de jogador: só o dono muda (Config.Voice.RadioStrength).
 ]]
 
 export type Setting = {

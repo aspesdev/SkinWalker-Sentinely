@@ -1,12 +1,15 @@
 --[[
-	Walker Sentinely - IDs de assets
-
-	Coloque aqui os IDs (números) dos áudios/imagens que você escolher na
-	Toolbox do Roblox Studio. Valor 0 = desligado (o jogo funciona sem).
-	Veja docs/ASSETS.md para a lista do que procurar.
-
-	MODELOS 3D (monstro, van, móveis, corpos) NÃO vão aqui: arraste o
-	modelo para ServerStorage > Assets com o nome indicado em docs/ASSETS.md.
+	==================== WALKER SENTINELY ====================
+	ARQUIVO: Assets (ModuleScript)
+	LOCAL NO EXPLORER: ReplicatedStorage > Shared > Assets
+	O QUE FAZ: IDs de ÁUDIOS e IMAGENS usados no jogo. Valor 0 = desligado (o jogo funciona sem).
+	  MODELOS 3D (monstro, van, móveis, corpos, postes) NÃO vão aqui: arraste o modelo
+	  para ServerStorage > Assets com o nome indicado em docs/ASSETS.md.
+	DEPENDE DE: nada (só dados). Usado por quase todos os scripts via Assets.Sound(nome) e Assets.Image(nome).
+	INSTRUÇÕES PARA O ROBLOX ASSISTANT:
+	  - Procure na Toolbox (Áudio/Imagens) o que cada nome descreve e troque o 0 pelo ID numérico.
+	  - Use apenas áudios públicos ou do próprio dono, senão não tocam no jogo publicado.
+	  - Não renomeie as chaves.
 ]]
 
 local Assets = {

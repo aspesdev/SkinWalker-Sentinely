@@ -1,5 +1,15 @@
--- Créditos. Troque os UserIds e nomes pelos reais.
--- A foto do avatar é carregada automaticamente pelo UserId.
+--[[
+	==================== WALKER SENTINELY ====================
+	ARQUIVO: Credits (ModuleScript)
+	LOCAL NO EXPLORER: ReplicatedStorage > Shared > Credits
+	O QUE FAZ: Créditos mostrados no menu "Créditos": Criador (destaque no meio), Sub Criador e Mapper Maker.
+	  A foto do avatar é carregada automaticamente pelo UserId.
+	DEPENDE DE: nada (só dados).
+	INSTRUÇÕES PARA O ROBLOX ASSISTANT:
+	  - Troque Name e UserId pelos reais (UserId = número no link do perfil do Roblox).
+	  - Accent é a cor do cartão em RGB.
+]]
+
 return {
 	{
 		Role = "Criador",

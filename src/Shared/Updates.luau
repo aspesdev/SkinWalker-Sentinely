@@ -1,5 +1,14 @@
--- Notas de atualização exibidas no menu "Atualizações".
--- A primeira entrada é a mais recente.
+--[[
+	==================== WALKER SENTINELY ====================
+	ARQUIVO: Updates (ModuleScript)
+	LOCAL NO EXPLORER: ReplicatedStorage > Shared > Updates
+	O QUE FAZ: Notas de atualização mostradas no menu "Atualizações". A primeira entrada é a mais recente.
+	DEPENDE DE: nada (só dados).
+	INSTRUÇÕES PARA O ROBLOX ASSISTANT:
+	  - Para publicar uma atualização: copie um bloco { Version, Title, Date, Notes } para o TOPO.
+	  - Atualize também Config.Version.
+]]
+
 return {
 	{
 		Version = "0.1.0",

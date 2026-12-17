@@ -1,9 +1,17 @@
 --[[
-	Walker Sentinely - Configuração central
-
-	Tudo que é número, booleano ou texto aqui pode ser alterado AO VIVO
-	pelo Painel do Dono (aba "Config"). As alterações são replicadas para
-	todos os jogadores e podem ser salvas no DataStore pelo painel.
+	==================== WALKER SENTINELY ====================
+	ARQUIVO: Config (ModuleScript)
+	LOCAL NO EXPLORER: ReplicatedStorage > Shared > Config
+	O QUE FAZ: Configuração CENTRAL do jogo (servidor e jogadores leem daqui): donos, voz e rádio,
+	  salas, partida, monstro, modos de dificuldade, mundo/luzes, teclas.
+	  Tudo que é número, booleano ou texto pode ser alterado AO VIVO pelo Painel do Dono
+	  (aba "Config"); as mudanças vão para todos e podem ser salvas no DataStore.
+	DEPENDE DE: nada (só dados).
+	INSTRUÇÕES PARA O ROBLOX ASSISTANT:
+	  - Para virar dono: coloque seu UserId em OwnerUserIds.
+	  - Para mudar a força do rádio na voz: Voice.RadioStrength (0 = voz limpa, 1 = rádio no máximo).
+	  - Não troque nomes de chaves: o painel e os scripts usam os caminhos (ex.: "Monster.KillDistance").
+	  - Não adicione opção de chat de texto nem de terceira pessoa (proibidos pelo dono).
 ]]
 
 local Config = {
