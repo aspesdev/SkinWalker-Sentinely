@@ -33,7 +33,8 @@ local Schema: { { Category: string, Icon: string, Items: { Setting } } } = {
 			{ Id = "UIScale", Label = "Tamanho da interface", Kind = "slider", Min = 75, Max = 150, Step = 5, Default = 100, Suffix = "%" },
 			{ Id = "TextFont", Label = "Fonte do texto", Hint = "\"Leitura fácil\" ajuda pessoas com dislexia.", Kind = "choice", Options = { "Padrão", "Leitura fácil", "Mono" }, Default = "Padrão" },
 			{ Id = "ReduceMotion", Label = "Reduzir movimento", Hint = "Remove balanço da câmera e tremidas de tela (enjoo).", Kind = "toggle", Default = false },
-			{ Id = "VoiceIndicator", Label = "Mostrar quem está falando", Kind = "toggle", Default = true },
+			{ Id = "VoiceIndicator", Label = "Mostrar quem está falando", Hint = "Ícone de alto-falante acima de quem fala.", Kind = "toggle", Default = true },
+			{ Id = "VoiceCaptions", Label = "Legendas das vozes", Hint = "Transforma a fala dos jogadores em texto na tela (precisa de Legendas ligado).", Kind = "toggle", Default = true },
 			{ Id = "ObjectiveMarker", Label = "Lembrete de objetivo", Hint = "Mostra o próximo passo na tela.", Kind = "toggle", Default = true },
 			{ Id = "HoldToInteract", Label = "Interação", Kind = "choice", Options = { "Segurar", "Tocar" }, Default = "Segurar" },
 			{ Id = "SprintMode", Label = "Correr", Kind = "choice", Options = { "Segurar", "Alternar" }, Default = "Segurar" },
@@ -63,7 +64,7 @@ local Schema: { { Category: string, Icon: string, Items: { Setting } } } = {
 			{ Id = "AmbientVolume", Label = "Ambiente", Kind = "slider", Min = 0, Max = 100, Step = 5, Default = 80, Suffix = "%" },
 			{ Id = "MonsterVolume", Label = "Monstro", Kind = "slider", Min = 0, Max = 100, Step = 5, Default = 100, Suffix = "%" },
 			{ Id = "UIVolume", Label = "Interface", Kind = "slider", Min = 0, Max = 100, Step = 5, Default = 60, Suffix = "%" },
-			{ Id = "MonoAudio", Label = "Áudio mono", Hint = "Para quem ouve de um lado só.", Kind = "toggle", Default = false },
+			{ Id = "VoiceVolume", Label = "Vozes", Hint = "Volume da voz dos outros jogadores (e de quem parece ser um jogador...).", Kind = "slider", Min = 0, Max = 150, Step = 5, Default = 100, Suffix = "%" },
 		},
 	},
 	{

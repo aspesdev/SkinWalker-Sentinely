@@ -43,6 +43,7 @@ local Assets = {
 		TransformBreath = 0, -- respiração úmida
 		ChaseScream = 0,
 		ChaseMusic = 0,
+		Heartbeat = 0, -- batimento cardíaco (transformação perto de você)
 		Jumpscare = 0,
 		MonsterStep = 0,
 		MonsterWhisper = 0,
