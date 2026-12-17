@@ -198,18 +198,23 @@ end
 
 -- ========== Overrides da Config (painel do dono) ==========
 
-function DataService.LoadConfigOverrides()
+function DataService.LoadConfigOverrides(): { [string]: any }?
 	if not globalStore then
-		return
+		return nil
 	end
 	local ok, overrides = retry(function()
 		return (globalStore :: DataStore):GetAsync("ConfigOverrides")
 	end)
 	if ok and type(overrides) == "table" then
+		local applied = {}
 		for path, value in overrides do
-			Util.SetPath(Config, path, value)
+			if Util.SetPath(Config, path, value) then
+				applied[path] = value
+			end
 		end
+		return applied
 	end
+	return nil
 end
 
 function DataService.SaveConfigOverride(path: string, value: any)

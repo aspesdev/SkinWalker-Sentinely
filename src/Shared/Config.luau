@@ -13,17 +13,43 @@ local Config = {
 	-- Coloque aqui o SEU UserId (número do seu perfil Roblox).
 	-- O dono do jogo (ou dono do grupo, rank 255) já é admin automaticamente.
 	OwnerUserIds = {} :: { number },
+	Admin = {
+		StudioEveryoneAdmin = true, -- no Studio, quem testa é admin
+		GroupMinRank = 255, -- se o jogo for de grupo: rank mínimo para ser admin
+	},
 
 	-- ============ VOZ ============
 	Voice = {
 		Required = true, -- obriga voice chat para jogar
 		BypassInStudio = true, -- no Studio não exige
-		-- Liga o "eco" do monstro: quando ele está disfarçado de alguém,
-		-- a voz AO VIVO desse jogador também sai, atrasada e distorcida,
-		-- da boca do monstro. Requer VoiceChatService.UseAudioApi = Enabled.
+
+		-- FALA -> TEXTO: o monstro aprende nomes, apelidos e gírias ouvindo a voz
+		SpeechToText = true,
+		VoiceCaptions = true, -- legendas das falas (para quem ativou Legendas)
+
+		-- FILTRO DE RÁDIO em TODAS as vozes (jogadores e monstro)
+		RadioEnabled = true,
+		RadioNearDistance = 12, -- até aqui a voz é quase limpa
+		RadioFarDistance = 75, -- daqui em diante o rádio está no máximo
+		RadioStrength = 1, -- 0 a 1 (só o dono muda, pelo painel)
+		RadioDropouts = true, -- "picotes" de sinal ruim quando longe
+		VoiceMaxDistance = 120,
+
+		-- ECO: a voz real (ao vivo) do imitado também sai da boca do monstro
 		MonsterVoiceEcho = true,
 		EchoDelay = 0.55,
 		EchoPitch = 0.94,
+
+		-- ROUBO DE VOZ: por alguns segundos a voz real do imitado sai SÓ do monstro
+		-- (para quem está longe do jogador verdadeiro)
+		StealVoice = true,
+		StealSeconds = 6,
+		StealCooldown = 35,
+		StealListenerMinDistance = 30,
+
+		-- VOZ ARTIFICIAL do monstro (texto -> fala), PT-BR
+		MonsterTTS = true,
+		MonsterTTSMaxDistance = 110,
 	},
 
 	-- ============ SALAS ============

@@ -13,6 +13,8 @@ local EVENTS = {
 	-- Partida
 	"MatchState", "Notify", "Jumpscare", "MimicChat", "DropBody", "Flashlight", "Sprint",
 	"Caption", "Transform", "MatchEnded", "Spectate",
+	-- Voz
+	"VoiceHeard", "VoiceActive", "MonsterSpeak", "MonsterVoiceState",
 	-- Admin / global
 	"ConfigChanged", "Announce", "AdminLog",
 }
